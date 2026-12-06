@@ -12,8 +12,8 @@ local_backend: true
 
 media_folder: assets/uploads
 public_folder: assets/uploads
-site_url: https://dapper-paprenjak-adb59c.netlify.app
-display_url: https://dapper-paprenjak-adb59c.netlify.app
+site_url: https://vinnylaudio.com
+display_url: https://vinnylaudio.com
 editor:
   preview: false
 
