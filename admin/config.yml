@@ -1,7 +1,7 @@
 # Editor for the site. Saving here commits to GitHub; Netlify then republishes the site (about a minute).
 backend:
   name: github
-  repo: kokikin05/vincent-liu-site
+  repo: kokikin05/Vincent_website
   branch: main
   commit_messages:
     update: "Update site content"
