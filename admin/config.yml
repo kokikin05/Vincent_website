@@ -1,0 +1,131 @@
+# Editor for the site. Saving here commits to GitHub; Netlify then republishes the site (about a minute).
+backend:
+  name: github
+  repo: kokikin05/vincent-liu-site
+  branch: main
+  commit_messages:
+    update: "Update site content"
+    uploadMedia: "Upload {{path}}"
+
+# Lets the editor work on this computer's files when run with `npx decap-server` (localhost only).
+local_backend: true
+
+media_folder: assets/uploads
+public_folder: assets/uploads
+site_url: https://dapper-paprenjak-adb59c.netlify.app
+display_url: https://dapper-paprenjak-adb59c.netlify.app
+editor:
+  preview: false
+
+collections:
+  - name: site
+    label: Website
+    editor:
+      preview: false
+    files:
+      - name: content
+        label: Everything on the site
+        file: content/site.json
+        format: json
+        fields:
+          - label: Work
+            name: work
+            label_singular: piece
+            widget: list
+            summary: "{{fields.title}} · {{fields.kind}}"
+            hint: "Drag to reorder. The list on the site follows this order."
+            fields:
+              - { label: Title, name: title, widget: string }
+              - label: Category
+                name: category
+                widget: string
+                hint: "Used by the type filter. Existing: Arrangement, Film, Game, Electronic, Advertising. A new word makes a new filter option."
+              - { label: Short description, name: kind, widget: string, hint: "e.g. Orchestral game scoring" }
+              - label: Media type
+                name: type
+                widget: select
+                options:
+                  - { label: "Audio", value: audio }
+                  - { label: "Video", value: video }
+                  - { label: "Score only", value: score }
+                  - { label: "Media soon (greyed out)", value: soon }
+              - label: Audio tracks
+                name: tracks
+                widget: list
+                required: false
+                label_singular: track
+                summary: "{{fields.label}} {{fields.src}}"
+                hint: "For audio pieces. One track is usual; add more for a set of cues."
+                fields:
+                  - { label: Audio file, name: src, widget: file, hint: "mp3 or m4a" }
+                  - { label: Track name, name: label, widget: string, required: false, hint: "Only needed when there is more than one track" }
+                  - { label: Length, name: length, widget: string, required: false, hint: "e.g. 3:45. Leave empty to read it from the file." }
+              - { label: Video file, name: video, widget: file, required: false, hint: "For video pieces: mp4, ideally under 50 MB" }
+              - { label: Video length, name: length, widget: string, required: false, hint: "e.g. 0:59. Leave empty to read it from the file." }
+              - { label: Notes, name: note, widget: text, required: false }
+              - label: Score pages
+                name: scores
+                widget: list
+                required: false
+                field: { label: Page image, name: page, widget: image }
+                hint: "Optional page images (jpg/png) shown when the piece is opened"
+
+          - label: Scores section
+            name: scores
+            label_singular: score
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: Instrumentation, name: sub, widget: string, hint: "e.g. Orchestral · winds, brass, percussion, strings" }
+              - { label: Pages in the full score, name: totalPages, widget: number, value_type: int, required: false }
+              - { label: Recording to play, name: listen, widget: string, required: false, hint: "Exact title of a Work piece with audio, to show a Listen button. Leave empty for none." }
+              - label: Sample pages
+                name: pages
+                widget: list
+                field: { label: Page image, name: page, widget: image }
+
+          - { label: Name, name: name, widget: string }
+          - { label: Chinese name, name: nameZh, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Landing photo, name: heroPhoto, widget: image }
+          - label: Landing page details
+            name: heroMeta
+            widget: list
+            field: { label: Line, name: line, widget: string }
+          - label: About text
+            name: bio
+            widget: list
+            label_singular: paragraph
+            field: { label: Paragraph, name: paragraph, widget: text }
+          - label: About photos
+            name: photos
+            widget: list
+            field: { label: Photo, name: photo, widget: image }
+          - label: Credits
+            name: credits
+            widget: list
+            label_singular: credit
+            summary: "{{fields.project}} · {{fields.year}}"
+            fields:
+              - { label: Project, name: project, widget: string }
+              - { label: With, name: who, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Year, name: year, widget: string, required: false }
+          - label: Education
+            name: education
+            widget: list
+            summary: "{{fields.project}}"
+            fields:
+              - { label: School, name: project, widget: string }
+              - { label: Programme, name: who, widget: string }
+              - { label: Focus, name: role, widget: string, required: false }
+              - { label: Year, name: year, widget: string, required: false }
+          - { label: Email, name: email, widget: string }
+          - label: Links
+            name: links
+            widget: list
+            summary: "{{fields.label}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: url, widget: string }

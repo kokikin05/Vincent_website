@@ -1,0 +1,6 @@
+# design drafts and local tools, not part of the site
+options.html
+scores-options.html
+.claude/
+assets/scores/mixing-1.jpg
+.DS_Store
