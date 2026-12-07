@@ -1,20 +1,4 @@
 {
-  "name": "Vincent Liu",
-  "nameZh": "刘赫咺",
-  "tagline": "I compose, I design and I create.",
-  "email": "vinnylaudio@gmail.com",
-  "links": [
-    {
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/hexuan-liu-aa4a263a7/"
-    }
-  ],
-  "heroPhoto": "assets/img/photo-2.jpg",
-  "heroMeta": [
-    "Composer · Sound designer",
-    "Bass, piano, guitar, guqin",
-    "Shanghai → Berklee"
-  ],
   "work": [
     {
       "title": "Morpheus",
@@ -150,6 +134,13 @@
       "kind": "Film score",
       "type": "soon",
       "note": "Original score to picture."
+    },
+    {
+      "title": "Back There Gameplay",
+      "category": "Game",
+      "kind": "Game play demonstration of Back There",
+      "type": "video",
+      "video": "https://vimeo.com/1253194919?share=copy&fl=sv&fe=ci"
     }
   ],
   "scores": [
@@ -200,6 +191,15 @@
       ]
     }
   ],
+  "name": "Vincent Liu",
+  "nameZh": "刘赫咺",
+  "tagline": "I compose, I design and I create.",
+  "heroPhoto": "assets/img/photo-2.jpg",
+  "heroMeta": [
+    "Composer · Sound designer",
+    "Bass, piano, guitar, guqin",
+    "Shanghai → Berklee"
+  ],
   "bio": [
     "Vincent Liu (刘赫咺) is a composer, sound designer and multi-instrumentalist from Shanghai, China, playing bass, piano, guitar and guqin.",
     "At Berklee College of Music he studied Contemporary Writing and Production alongside Games and Interactive Music. His writing moves between jazz, R&B and fusion and cinematic orchestral music, often blending genres and cultural backgrounds.",
@@ -232,6 +232,13 @@
       "who": "Contemporary Writing and Production",
       "role": "Games and Interactive Music",
       "year": ""
+    }
+  ],
+  "email": "vinnylaudio@gmail.com",
+  "links": [
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/hexuan-liu-aa4a263a7/"
     }
   ]
 }
