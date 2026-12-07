@@ -12,6 +12,12 @@ local_backend: true
 
 media_folder: assets/uploads
 public_folder: assets/uploads
+# Files go into GitHub through the browser, which fails on big uploads ("Load failed").
+# This stops anything over 25 MB with a clear message; long videos go on YouTube or Vimeo instead.
+media_library:
+  name: default
+  config:
+    max_file_size: 26214400
 site_url: https://vinnylaudio.com
 display_url: https://vinnylaudio.com
 editor:
@@ -60,7 +66,8 @@ collections:
                   - { label: Audio file, name: src, widget: file, hint: "mp3 or m4a" }
                   - { label: Track name, name: label, widget: string, required: false, hint: "Only needed when there is more than one track" }
                   - { label: Length, name: length, widget: string, required: false, hint: "e.g. 3:45. Leave empty to read it from the file." }
-              - { label: Video file, name: video, widget: file, required: false, hint: "For video pieces: mp4, ideally under 50 MB" }
+              - { label: Video link, name: videoLink, widget: string, required: false, hint: "Best for videos: paste a YouTube or Vimeo link (no size limit). Used instead of a video file." }
+              - { label: Video file, name: video, widget: file, required: false, hint: "Only for short clips: mp4 under 25 MB (export at 720p). Bigger files fail to upload, so use a video link instead." }
               - { label: Video length, name: length, widget: string, required: false, hint: "e.g. 0:59. Leave empty to read it from the file." }
               - { label: Notes, name: note, widget: text, required: false }
               - label: Score pages

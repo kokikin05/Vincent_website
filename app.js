@@ -1,6 +1,15 @@
 // All text and media lists live in content/site.json (edited through /admin).
 fetch("content/site.json", { cache: "no-cache" }).then((r) => r.json()).then((S) => {
   window.SITE = S;
+  // A YouTube or Vimeo link becomes that site's player address; anything else is ignored.
+  function embedUrl(u) {
+    u = String(u || "").trim(); if (!u) return "";
+    let m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/);
+    if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`;
+    m = u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([\da-f]+))?/);
+    if (m) return `https://player.vimeo.com/video/${m[1]}?dnt=1${m[2] ? "&h=" + m[2] : ""}`;
+    return "";
+  }
   // Tidy what the editor saves: drop empty entries, and treat a piece whose media is missing as "media soon".
   const list = (a) => (Array.isArray(a) ? a : []).filter(Boolean);
   S.work = list(S.work).map((w) => {
@@ -9,7 +18,9 @@ fetch("content/site.json", { cache: "no-cache" }).then((r) => r.json()).then((S)
     if (tracks.length) w.tracks = tracks; else delete w.tracks;
     w.scores = list(w.scores); if (!w.scores.length) delete w.scores;
     if (w.type === "audio" && !w.tracks) w.type = "soon";
-    if (w.type === "video" && !w.video) w.type = "soon";
+    w.embed = embedUrl(w.videoLink);
+    if (w.embed) delete w.video;
+    if (w.type === "video" && !w.video && !w.embed) w.type = "soon";
     if (w.type === "score" && !w.scores) w.type = "soon";
     return w;
   });
@@ -45,7 +56,8 @@ fetch("content/site.json", { cache: "no-cache" }).then((r) => r.json()).then((S)
     const multi = w.tracks && w.tracks.length > 1;
     const tracks = multi ? `<div class="tracks">${w.tracks.map((t, j) =>
       `<button class="track" data-w="${i}" data-t="${j}"><span>▶ ${esc(t.label || "Part " + (j + 1))}</span><span class="mono" data-len="${i}:${j}">${t.length || ""}</span></button>`).join("")}</div>` : "";
-    const video = w.video ? `<video src="${w.video}" controls preload="metadata" playsinline></video>` : "";
+    const video = w.embed ? `<div class="embed"><iframe data-src="${esc(w.embed)}" title="${esc(w.title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen loading="lazy"></iframe></div>`
+      : w.video ? `<video src="${w.video}" controls preload="metadata" playsinline></video>` : "";
     const thumbs = w.scores ? `<div class="thumbs">${w.scores.map((s) =>
       `<button data-zoom="${s}" aria-label="Enlarge score page"><img src="${s}" alt="" loading="lazy"></button>`).join("")}</div>` : "";
     return `<li class="item ${w.type === "soon" ? "soon" : ""}" data-i="${i}" data-cat="${esc(w.category || "")}">
@@ -120,7 +132,10 @@ fetch("content/site.json", { cache: "no-cache" }).then((r) => r.json()).then((S)
     if (single && !e.target.closest(".play")) li.classList.toggle("open");
     if (single) return playTrack(+li.dataset.i, 0);
     li.classList.toggle("open");
-    if (!li.classList.contains("open")) li.querySelectorAll("video").forEach((v) => v.pause());
+    const open = li.classList.contains("open");
+    if (!open) li.querySelectorAll("video").forEach((v) => v.pause());
+    // The YouTube/Vimeo player loads only while the row is open; closing it stops the video.
+    li.querySelectorAll("iframe[data-src]").forEach((f) => { if (open) { if (!f.src) f.src = f.dataset.src; } else f.removeAttribute("src"); });
   });
 
   /* ── scores: typographic index, hover peek, pages open in place under the row ── */
