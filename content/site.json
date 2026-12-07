@@ -56,6 +56,11 @@
       "scores": [
         "assets/scores/dawn-1.jpg",
         "assets/scores/dawn-2.jpg"
+      ],
+      "tracks": [
+        {
+          "src": "assets/uploads/vincent_liu_cw_411_final_mixdown.mp3"
+        }
       ]
     },
     {
