@@ -142,6 +142,14 @@
       "kind": "Film score",
       "type": "soon",
       "note": "Original score to picture."
+    },
+    {
+      "title": "Batman Sound redesign",
+      "category": "Sound Design",
+      "kind": "Redesign sound for scene from Batman",
+      "type": "video",
+      "video": "https://vimeo.com/share/cbd28b29-a6c0-47a0-9026-1d47db6e8945?share=copy&fl=sv&fe=ci",
+      "videoLink": "https://vimeo.com/share/cbd28b29-a6c0-47a0-9026-1d47db6e8945?share=copy&fl=sv&fe=ci"
     }
   ],
   "scores": [
