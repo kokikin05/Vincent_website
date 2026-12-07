@@ -51,7 +51,7 @@
       "title": "Dawn",
       "category": "Game",
       "kind": "Orchestral game scoring",
-      "type": "score",
+      "type": "audio",
       "note": "“I. Dawn”, the first movement of an orchestral game cue for winds, brass, percussion and strings.",
       "scores": [
         "assets/scores/dawn-1.jpg",
