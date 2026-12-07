@@ -140,7 +140,8 @@
       "kind": "Sound redesign · film scene",
       "type": "video",
       "note": "Scene sound redesign for film.",
-      "video": "https://vimeo.com/1253217131?fl=ip&fe=ec&share=copy"
+      "video": "https://vimeo.com/1253217131?share=copy&fl=sv&fe=ci#t=0",
+      "videoLink": "https://vimeo.com/1253217131?share=copy&fl=sv&fe=ci#t=0"
     },
     {
       "title": "Batman",
@@ -148,8 +149,9 @@
       "kind": "Film score",
       "type": "video",
       "note": "Original score to picture.",
-      "video": "https://vimeo.com/1253218832?fl=ip&fe=ec&share=copy",
-      "length": "1:33"
+      "video": "https://vimeo.com/1253218832?share=copy&fl=sv&fe=ci",
+      "length": "1:33",
+      "videoLink": "https://vimeo.com/1253218832?share=copy&fl=sv&fe=ci"
     }
   ],
   "scores": [
