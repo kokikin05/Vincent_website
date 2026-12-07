@@ -40,6 +40,14 @@
       "note": "Game jam project (2026). Composer, sound designer and audio engineer; music and sound integrated into Unity through Wwise."
     },
     {
+      "title": "Back There Gameplay",
+      "category": "Game",
+      "kind": "Game play demonstration of Back There",
+      "type": "video",
+      "video": "https://vimeo.com/1253194919?share=copy&fl=sv&fe=ci",
+      "videoLink": "https://vimeo.com/1253194919?share=copy&fl=sv&fe=ci"
+    },
+    {
       "title": "Dawn",
       "category": "Game",
       "kind": "Orchestral game scoring",
@@ -134,14 +142,6 @@
       "kind": "Film score",
       "type": "soon",
       "note": "Original score to picture."
-    },
-    {
-      "title": "Back There Gameplay",
-      "category": "Game",
-      "kind": "Game play demonstration of Back There",
-      "type": "video",
-      "video": "https://vimeo.com/1253194919?share=copy&fl=sv&fe=ci",
-      "videoLink": "https://vimeo.com/1253194919?share=copy&fl=sv&fe=ci"
     }
   ],
   "scores": [
