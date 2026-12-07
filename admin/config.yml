@@ -13,11 +13,7 @@ local_backend: true
 media_folder: assets/uploads
 public_folder: assets/uploads
 # Files go into GitHub through the browser, which fails on big uploads ("Load failed").
-# This stops anything over 25 MB with a clear message; long videos go on YouTube or Vimeo instead.
-media_library:
-  name: default
-  config:
-    max_file_size: 26214400
+# Keep uploads under 25 MB; longer videos go on YouTube or Vimeo and use the "Video link" field.
 site_url: https://vinnylaudio.com
 display_url: https://vinnylaudio.com
 editor:
